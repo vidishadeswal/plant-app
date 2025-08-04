@@ -1,32 +1,36 @@
-import React from 'react'
-import plant from './assets/plant.gif'
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { MoodProvider } from './contexts/MoodContext';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Garden from './pages/Garden';
+import Stats from './pages/Stats';
+import Journal from './pages/Journal';
+import Settings from './pages/Settings';
+import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <div className="heading">
-        <h1>Hi! Welcome to Plant's App</h1>
-        <img src={plant} alt="" className='plant-img'/>
-      </div>
-      <br />
-      <br />
-      <div className="mood">
-        <h2>How do you feel today?</h2>
-        <br />
-        <div className="mood-buttons">
-          <button className="happy">Happy</button> <img src="" alt="" />
-          <br />
-          <button className="sad">Sad</button> <img src="" alt="" />
-          <br />
-          <button className="angry">Angry</button> <img src="" alt="" />
-          <br />
-          <button className="confused">Confused</button> <img src="" alt="" />
-          <br />
-          <button className="neutral">Neutral</button> <img src="" alt="" />
-        </div>
-      </div>
-    </div>
+    <ThemeProvider>
+      <MoodProvider>
+        <Router>
+          <div className="App">
+            <Navbar />
+            <main className="main-content">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/garden" element={<Garden />} />
+                <Route path="/stats" element={<Stats />} />
+                <Route path="/journal" element={<Journal />} />
+                <Route path="/settings" element={<Settings />} />
+              </Routes>
+            </main>
+          </div>
+        </Router>
+      </MoodProvider>
+    </ThemeProvider>
   );
 }
 
-export default App
+export default App;

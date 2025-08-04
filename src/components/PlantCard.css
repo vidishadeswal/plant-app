@@ -1,0 +1,203 @@
+.plant-card {
+  position: relative;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px var(--shadow-light);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.plant-card:hover {
+  box-shadow: 0 8px 32px var(--shadow-medium);
+}
+
+.plant-card.preview {
+  padding: 1rem;
+  cursor: default;
+}
+
+.plant-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.plant-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.plant-icon {
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  transition: all 0.3s ease;
+}
+
+.plant-card:hover .plant-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.mood-emoji {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+.plant-card:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  background: var(--accent-danger);
+  color: white;
+}
+
+.plant-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.plant-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.plant-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.mood-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+  font-weight: 500;
+}
+
+.plant-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.date-info,
+.note-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.note-preview {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.note-preview span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.plant-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .plant-card {
+    padding: 1.25rem;
+  }
+  
+  .plant-card.preview {
+    padding: 0.75rem;
+  }
+  
+  .plant-icon {
+    font-size: 1.75rem;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .mood-emoji {
+    font-size: 1.25rem;
+    width: 35px;
+    height: 35px;
+  }
+  
+  .plant-name {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .plant-card {
+    padding: 1rem;
+  }
+  
+  .plant-card.preview {
+    padding: 0.5rem;
+  }
+  
+  .plant-icon {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .mood-emoji {
+    font-size: 1.1rem;
+    width: 30px;
+    height: 30px;
+  }
+  
+  .delete-btn {
+    opacity: 1;
+    width: 28px;
+    height: 28px;
+  }
+} 
